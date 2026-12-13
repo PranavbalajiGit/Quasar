@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# local data & secrets
+.env
+.env.local
+.env.*.local
+data/*.db
+data/*.db-*
+data/*.sqlite*
+data/*.log
+coverage/
+backups/
+*.tsbuildinfo
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
+.vercel

@@ -1,9 +1,9 @@
-# Quaser --- Personal AI Intelligence Feed
+# Quasar --- Personal AI Intelligence Feed
 
 > A private, lightweight AI intelligence platform that brings useful
 > updates from across the AI ecosystem into one clean, searchable feed.
 
-Quaser is a personal-use web application for a small group (maximum
+Quasar is a personal-use web application for a small group (maximum
 target: **10 users**). It takes inspiration from the *product
 experience* of AlphaSignal: a continuously refreshed stream of important
 AI developments, organized by content type and topic, with concise
@@ -16,13 +16,55 @@ feeds, and other permitted public endpoints.
 
 ------------------------------------------------------------------------
 
+## Implementation status
+
+This repository contains a working implementation of the MVP described below.
+
+**Stack adaptation.** The reference design suggests Supabase/Postgres plus a
+separate Python ingestion worker. Quasar uses one Next.js 15 / React 19 /
+TypeScript application and a local SQLite database through Node's built-in
+`node:sqlite`. That keeps the MVP free to run with no external database account
+while preserving the same functional architecture: immutable adapter contracts,
+server-side authorization, real ingestion, dedupe, run logs, and scheduling.
+The trade-off is that `node:sqlite` has no FTS5 build here, so server-side
+search uses tokenized `LIKE`; the query seam is isolated for a Postgres/tsvector
+deployment. The migration path is documented in
+[docs/deployment.md](docs/deployment.md).
+
+```bash
+npm install
+npm run setup      # migrate + seed (non-production also creates demo accounts)
+npm run dev        # http://localhost:3000
+```
+
+Non-production demo accounts: `admin@quasar.local / quasar-admin` and
+`reader@quasar.local / quasar-reader`. Sample content is marked `Sample` in the
+UI and uses `metadata.seed = true`. Real ingestion is available from the admin
+panel, `npm run ingest`, and `POST /api/cron/ingest` (bearer `CRON_SECRET`);
+`.github/workflows/ingestion.yml` runs it on a schedule.
+
+Verified public endpoints are seeded for arXiv, Hugging Face, GitHub, TLDR AI,
+OpenAI, Google DeepMind, and the Hugging Face blog. Anthropic's RSS endpoint
+returned 404 during development and is intentionally not included. Admin-added
+RSS/Atom feeds use the generic adapter.
+
+**Verification:** `npm test` (95 tests covering adapters, ingestion,
+idempotency, auth, authorization, and feed behavior with mocked APIs),
+`npm run typecheck`, `npm run lint`, and `npm run build` all pass.
+
+Further documentation: [architecture](docs/architecture.md),
+[adding a source](docs/adding-a-source.md),
+[deployment](docs/deployment.md), and [operations](docs/operations.md).
+
+------------------------------------------------------------------------
+
 ## 1. Product vision
 
 AI developments are distributed across research repositories, model
 hubs, source-code platforms, engineering blogs, and newsletters.
 Checking each platform manually is inefficient.
 
-Quaser should:
+Quasar should:
 
 1.  Collect new AI-related content from a configurable set of trusted
     sources.
@@ -33,7 +75,7 @@ Quaser should:
 6.  Let each user filter, search, bookmark, and mark items as read.
 7.  Refresh automatically without requiring a user to trigger ingestion.
 
-The goal is **signal over noise**. A user should be able to open Quaser
+The goal is **signal over noise**. A user should be able to open Quasar
 and understand the most relevant AI developments in a few minutes.
 
 ### Product principles
@@ -138,7 +180,7 @@ Stability AI, and relevant university/research lab blogs.
 -   Never bypass authentication, paywalls, bot protections, or access
     restrictions.
 -   Do not copy full copyrighted articles. Store metadata, permitted
-    excerpts, and Quaser-generated summaries; link to the original.
+    excerpts, and Quasar-generated summaries; link to the original.
 -   A source failure must not prevent other sources from updating.
 -   Store source name, canonical URL, original URL, external ID (when
     available), and timestamps.
@@ -232,7 +274,7 @@ Feed behavior:
 -   Use pagination or infinite scrolling; do not load the entire
     database at once.
 -   Clearly distinguish the original publication date from the time
-    Quaser collected the item.
+    Quasar collected the item.
 -   Show a useful empty state when filters return no results.
 -   Show loading skeletons and error/retry states.
 -   Preserve filters when the user opens an item and navigates back.
@@ -300,7 +342,7 @@ transparent rule-based score is enough.
 
 Clicking a feed item should open a detail view or route containing:
 
--   Full Quaser summary
+-   Full Quasar summary
 -   Title, source, content type, topic tags, author
 -   Publication date and collection date
 -   Original source link
@@ -309,7 +351,7 @@ Clicking a feed item should open a detail view or route containing:
     by the source
 -   Bookmark and read controls
 
-Do not imply that Quaser hosts the original paper, repository, or
+Do not imply that Quasar hosts the original paper, repository, or
 article. The original source remains authoritative.
 
 ### 5.7 Admin area
@@ -339,7 +381,7 @@ service as a mandatory dependency.
 
 ## 6. Summarization, tagging, and ranking
 
-AI enrichment is useful, but **Quaser must work without a paid LLM
+AI enrichment is useful, but **Quasar must work without a paid LLM
 API**.
 
 ### 6.1 Summary generation
@@ -661,7 +703,7 @@ in a dashboard.
 
 ## 10. Security and privacy
 
-Even though Quaser is for a small group, implement basic
+Even though Quasar is for a small group, implement basic
 production-quality security.
 
 -   Private application; no public content submission.
@@ -690,7 +732,7 @@ product---not an admin template or a basic CRUD dashboard.
 
 ### Visual direction
 
--   Product name: **Quaser**
+-   Product name: **Quasar**
 -   Style: modern technical editorial / AI research newsroom.
 -   Layout: clean, compact, readable, content-focused.
 -   Use a restrained color palette, strong typography, subtle borders,
@@ -706,7 +748,7 @@ product---not an admin template or a basic CRUD dashboard.
 
 ``` text
 +------------------------------------------------------------------+
-| Quaser                         Search...        Theme   Profile   |
+| Quasar                         Search...        Theme   Profile   |
 +--------------------+---------------------------------------------+
 | FEED               | Latest AI Intelligence                      |
 |  All               | [Latest] [Top]       [Filters]               |
@@ -783,7 +825,7 @@ browser.
 
 ## 13. Observability and maintenance
 
-Provide enough visibility to know whether Quaser is working.
+Provide enough visibility to know whether Quasar is working.
 
 -   Structured logs for ingestion runs.
 -   Per-source success/failure status.
@@ -943,7 +985,7 @@ Use a clear structure similar to the following. Adapt it to the chosen
 framework without creating unnecessary packages.
 
 ``` text
-quaser/
+quasar/
 ├── README.md
 ├── .env.example
 ├── .gitignore
@@ -1064,5 +1106,5 @@ one step.
 -   GitHub REST API --- <https://docs.github.com/en/rest>
 -   arXiv API --- <https://info.arxiv.org/help/api/index.html>
 
-Quaser should reproduce the **useful workflow and quality of
+Quasar should reproduce the **useful workflow and quality of
 experience**, not AlphaSignal's proprietary implementation.
