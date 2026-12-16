@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Test Atom Feed</title>
+  <link href="https://example.org/" rel="alternate"/>
+  <updated>2026-12-10T12:00:00Z</updated>
+  <id>tag:example.org,2026:feed</id>
+  <entry>
+    <title>Introducing a multimodal agent framework</title>
+    <link href="https://example.org/posts/agent-framework" rel="alternate"/>
+    <id>tag:example.org,2026:post-1</id>
+    <updated>2026-12-10T11:00:00Z</updated>
+    <published>2026-12-10T11:00:00Z</published>
+    <summary>An open-source library on GitHub for multimodal agent tool use, planning, and computer interaction.</summary>
+    <author>
+      <name>Example Research</name>
+    </author>
+    <category term="agents"/>
+  </entry>
+</feed>

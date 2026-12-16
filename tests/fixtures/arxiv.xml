@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title>arXiv Query Results</title>
+  <id>http://arxiv.org/api/test</id>
+  <updated>2026-12-10T12:00:00Z</updated>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01234v1</id>
+    <updated>2026-12-10T08:00:00Z</updated>
+    <published>2026-12-10T08:00:00Z</published>
+    <title>Scaling reasoning with sparse mixture-of-experts language models</title>
+    <summary>We study sparse mixture-of-experts language models and show that routing stability is the dominant factor in downstream reasoning performance across scales.</summary>
+    <author><name>Ada Lovelace</name></author>
+    <author><name>Grace Hopper</name></author>
+    <link href="http://arxiv.org/abs/2612.01234v1" rel="alternate" type="text/html"/>
+    <link href="http://arxiv.org/pdf/2612.01234v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category term="cs.LG"/>
+    <category term="cs.LG"/>
+    <category term="cs.CL"/>
+    <arxiv:comment>18 pages, 6 figures</arxiv:comment>
+  </entry>
+</feed>
