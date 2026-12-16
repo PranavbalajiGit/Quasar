@@ -1,0 +1,12 @@
+[
+  {
+    "id": "example/agent-traces",
+    "author": "example",
+    "likes": 120,
+    "downloads": 42000,
+    "trendingScore": 55,
+    "description": "A curated dataset of agent trajectories with tool calls, observations, and outcomes for training and evaluation.",
+    "tags": ["agents", "trajectories", "datasets"],
+    "lastModified": "2026-11-20T00:00:00.000Z"
+  }
+]

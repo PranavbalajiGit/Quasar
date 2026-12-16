@@ -1,0 +1,17 @@
+[
+  {
+    "paper": {
+      "id": "2612.09999",
+      "title": "A compact benchmark for agentic retrieval",
+      "summary": "We introduce a compact benchmark that measures retrieval, planning, and grounding for agentic systems in realistic tool-use environments.",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "authors": [{ "name": "Test Author" }],
+      "upvotes": 44,
+      "githubRepo": "example/agent-retrieval",
+      "githubStars": 310,
+      "organization": { "name": "Example Lab" }
+    },
+    "thumbnail": "https://cdn.example.com/paper.png",
+    "numComments": 7
+  }
+]

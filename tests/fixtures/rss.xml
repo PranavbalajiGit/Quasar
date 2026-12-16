@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Test AI Feed</title>
+    <link>https://example.com</link>
+    <description>An independent feed used by Quasar tests.</description>
+    <item>
+      <title>New open-weight model released with strong benchmarks</title>
+      <link>https://example.com/posts/model?utm_source=rss&amp;utm_medium=feed</link>
+      <guid isPermaLink="false">post-1</guid>
+      <description><![CDATA[<p>A new open-weight model was released today with strong benchmark results across reasoning and coding tasks. The model card documents the training recipe.</p>]]></description>
+      <pubDate>Wed, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <author>Jane Doe</author>
+      <category>models</category>
+      <category>open-source</category>
+    </item>
+    <item>
+      <title>Benchmark suite for retrieval augmented generation</title>
+      <link>https://example.com/posts/rag-benchmark</link>
+      <guid>post-2</guid>
+      <description>A new evaluation benchmark for retrieval and grounding systems, with a public leaderboard and reproducible scripts.</description>
+      <pubDate>Tue, 09 Dec 2026 09:30:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

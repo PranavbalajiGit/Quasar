@@ -1,0 +1,11 @@
+[
+  {
+    "id": "example/tiny-reasoner",
+    "likes": 980,
+    "downloads": 250000,
+    "trendingScore": 88,
+    "pipeline_tag": "text-generation",
+    "tags": ["text-generation", "llm", "open-source"],
+    "createdAt": "2026-10-01T00:00:00.000Z"
+  }
+]
