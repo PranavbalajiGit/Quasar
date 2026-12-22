@@ -1,0 +1,41 @@
+name: Scheduled ingestion
+
+# GitHub's scheduler is best-effort: runs can be delayed or skipped. The
+# ingestion endpoint is idempotent and guarded by a database lock, so repeat or
+# late runs are safe. Adjust the cadence to match your source poll intervals.
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: quasar-ingestion
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check configuration
+        env:
+          APP_URL: ${{ secrets.QUASAR_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APP_URL}" ] || [ -z "${CRON_SECRET}" ]; then
+            echo "::error::Set the QUASAR_APP_URL and CRON_SECRET repository secrets."
+            exit 1
+          fi
+
+      - name: Trigger ingestion
+        env:
+          APP_URL: ${{ secrets.QUASAR_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            --max-time 120 --retry 2 --retry-delay 20 \
+            -X POST "${APP_URL%/}/api/cron/ingest" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "Accept: application/json"
