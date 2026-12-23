@@ -153,3 +153,26 @@ npm run build
 ```
 
 Current automated coverage includes adapter parsing, normalization, ranking, ingestion/dedupe behavior, auth/session logic, and API authorization/feed behavior.
+
+## Operations
+
+- **Manual ingestion:** Admin panel button, or `npm run ingest`.
+- **Scheduled ingestion:** Configure `CRON_SECRET` and `QUASAR_APP_URL` (GitHub Actions secret) for `.github/workflows/ingestion.yml`, or call `POST /api/cron/ingest` with `Authorization: Bearer <CRON_SECRET>`.
+- **Health check:** `GET /api/health`.
+- **Backups:** `npm run db:backup` creates a consistent SQLite snapshot.
+
+Operational details, source troubleshooting, and deployment notes are in [docs/operations.md](docs/operations.md) and [docs/deployment.md](docs/deployment.md).
+
+## Source and content notes
+
+- Verified default sources: arXiv, Hugging Face, GitHub, TLDR AI, OpenAI News RSS, Google DeepMind Blog RSS, Hugging Face Blog RSS.
+- Anthropic’s RSS endpoint returned 404 during development and is not configured by default.
+- Admins can add RSS/Atom sources through the admin panel.
+- Quasar stores metadata, short summaries/excerpts, and links to originals; it does not copy full copyrighted articles.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Adding a source](docs/adding-a-source.md)
+- [Deployment](docs/deployment.md)
+- [Operations](docs/operations.md)
