@@ -8,6 +8,9 @@ on:
     - cron: "17 */4 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: quasar-ingestion
   cancel-in-progress: false
@@ -16,21 +19,43 @@ jobs:
   ingest:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # QUASER_APP_URL is accepted as a legacy alias from before the rename.
+      APP_URL: ${{ secrets.QUASAR_APP_URL || secrets.QUASER_APP_URL || vars.QUASAR_APP_URL }}
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
     steps:
       - name: Check configuration
-        env:
-          APP_URL: ${{ secrets.QUASAR_APP_URL }}
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        id: config
         run: |
           set -euo pipefail
-          if [ -z "${APP_URL}" ] || [ -z "${CRON_SECRET}" ]; then
-            echo "::error::Set the QUASAR_APP_URL and CRON_SECRET repository secrets."
-            exit 1
+          missing=()
+          if [ -z "${APP_URL:-}" ]; then missing+=("QUASAR_APP_URL"); fi
+          if [ -z "${CRON_SECRET:-}" ]; then missing+=("CRON_SECRET"); fi
+
+          if [ "${#missing[@]}" -gt 0 ]; then
+            {
+              echo "### Scheduled ingestion skipped"
+              echo ""
+              echo "Missing GitHub repository secret(s): \`${missing[*]}\`"
+              echo ""
+              echo "Add them under **Settings → Secrets and variables → Actions**:"
+              for name in "${missing[@]}"; do
+                echo "- \`$name\`"
+              done
+              echo ""
+              echo "Then run this workflow manually to verify ingestion."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Ingestion skipped; missing repository secret(s): ${missing[*]}"
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
 
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+
       - name: Trigger ingestion
+        if: steps.config.outputs.configured == 'true'
         env:
-          APP_URL: ${{ secrets.QUASAR_APP_URL }}
+          APP_URL: ${{ secrets.QUASAR_APP_URL || secrets.QUASER_APP_URL || vars.QUASAR_APP_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           set -euo pipefail
