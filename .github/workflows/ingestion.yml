@@ -54,13 +54,24 @@ jobs:
 
       - name: Trigger ingestion
         if: steps.config.outputs.configured == 'true'
-        env:
-          APP_URL: ${{ secrets.QUASAR_APP_URL || secrets.QUASER_APP_URL || vars.QUASAR_APP_URL }}
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           set -euo pipefail
-          curl --fail-with-body --silent --show-error \
+          body="$(mktemp)"
+          status="$(curl --silent --show-error \
             --max-time 120 --retry 2 --retry-delay 20 \
+            -o "$body" -w '%{http_code}' \
             -X POST "${APP_URL%/}/api/cron/ingest" \
             -H "Authorization: Bearer ${CRON_SECRET}" \
-            -H "Accept: application/json"
+            -H "Accept: application/json")"
+
+          echo "Ingestion response (HTTP $status):" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat "$body" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat "$body"
+
+          case "$status" in
+            200|204) ;;
+            409) echo "::warning::Another ingestion run is already in progress (HTTP 409)." ;;
+            *) echo "::error::Ingestion failed with HTTP $status"; exit 1 ;;
+          esac
