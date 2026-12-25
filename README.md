@@ -157,7 +157,7 @@ Current automated coverage includes adapter parsing, normalization, ranking, ing
 ## Operations
 
 - **Manual ingestion:** Admin panel button, or `npm run ingest`.
-- **Scheduled ingestion:** Configure `CRON_SECRET` and `QUASAR_APP_URL` (GitHub Actions secret) for `.github/workflows/ingestion.yml`, or call `POST /api/cron/ingest` with `Authorization: Bearer <CRON_SECRET>`.
+- **Scheduled ingestion:** Configure `CRON_SECRET` and `QUASAR_APP_URL` as GitHub Actions repository secrets for `.github/workflows/ingestion.yml` (the workflow skips with a warning and names any missing secrets), or call `POST /api/cron/ingest` with `Authorization: Bearer <CRON_SECRET>`.
 - **Health check:** `GET /api/health`.
 - **Backups:** `npm run db:backup` creates a consistent SQLite snapshot.
 

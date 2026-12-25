@@ -65,12 +65,17 @@ before using them.
 ## Scheduled ingestion
 
 The workflow `.github/workflows/ingestion.yml` runs every four hours and on
-manual dispatch. Add two repository secrets:
+manual dispatch. Add two repository secrets (**Settings → Secrets and variables
+→ Actions**):
 
 | Secret | Value |
 | ------ | ----- |
-| `QUASAR_APP_URL` | Public base URL, for example `https://quasar.example.com` |
+| `QUASAR_APP_URL` | Public base URL, for example `https://quasar.example.com` (a repository variable of the same name or the legacy `QUASER_APP_URL` secret is also accepted) |
 | `CRON_SECRET` | Same value configured on the server |
+
+If either secret is missing, the workflow skips ingestion with a warning and a
+job summary naming the missing secret(s) instead of failing the scheduled run.
+The summary also includes the endpoint's response when ingestion does run.
 
 The job calls:
 
@@ -82,7 +87,8 @@ Authorization: Bearer <CRON_SECRET>
 Responses: `200` for success/partial, `409` if another run holds the lock, `401`
 for a bad secret, and `503` if `CRON_SECRET` is missing on the server. GitHub's
 schedule is best-effort; the endpoint is idempotent, and the database lock makes
-overlapping calls safe. Adjust the cron expression to match source poll
+overlapping calls safe. A `409` response is logged as a warning rather than
+failing the job. Adjust the cron expression to match source poll
 intervals. Admins can also click **Run ingestion** in the admin panel.
 
 ## HTTPS and reverse proxy
@@ -180,9 +186,10 @@ tests continue to apply.
 | App boots but feed is empty | Run `npm run db:seed`, then sign in. Admins can also run ingestion. |
 | Login always says incorrect | Confirm the user is active and the seed admin password. Disabled users cannot sign in. |
 | `403 Invalid request origin` | `NEXT_PUBLIC_APP_URL` must match the browser origin, including scheme. |
+| Workflow says "Missing GitHub repository secret(s)" | Add `QUASAR_APP_URL` and/or `CRON_SECRET` in repository secrets; the old `QUASER_APP_URL` name is also accepted for the URL. |
 | Cron returns `503` | `CRON_SECRET` is missing on the server. |
 | Cron returns `401` | GitHub secret and server secret differ. |
-| Cron returns `409` | A run is already in progress. Wait for it to finish. |
+| Cron returns `409` | A run is already in progress. Wait for it to finish (the workflow treats this as a warning). |
 | Source shows an error | Open **Admin → Runs** for the sanitized message; check the URL and rate limits. |
 | Database is locked | Multiple processes are writing the same SQLite file. Run one app process per database. |
 | Build fails on `node:sqlite` | Use Node 22.13+; the project requires it. |
