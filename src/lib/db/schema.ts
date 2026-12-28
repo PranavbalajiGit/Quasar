@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 /**
  * The canonical schema. Migrations are applied by `migrateDb()` in order and
@@ -169,6 +169,27 @@ CREATE TABLE IF NOT EXISTS locks (
 );
 `;
 
+export const DEVELOPERS_SCHEMA_SQL = `
+CREATE TABLE IF NOT EXISTS developers (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  role_title TEXT NOT NULL DEFAULT 'Developer',
+  bio TEXT NOT NULL DEFAULT '',
+  linkedin_url TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  photo_mime TEXT,
+  photo_data BLOB,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+
+INSERT INTO developers (id, name, role_title, bio, linkedin_url, sort_order) VALUES
+  ('dev-pranav-balaji-p-ma', 'PRANAV BALAJI P MA', 'Developer', '', 'https://www.linkedin.com/in/pranavbalajitechie/', 1),
+  ('dev-krishnaprasath-sk', 'KRISHNAPRASATH SK', 'Developer', '', 'https://www.linkedin.com/in/krishnaprasath-s-k-7800a8273', 2)
+ON CONFLICT(id) DO NOTHING;
+`;
+
 export const MIGRATIONS: { version: number; sql: string }[] = [
   { version: 1, sql: INITIAL_SCHEMA_SQL },
+  { version: 2, sql: DEVELOPERS_SCHEMA_SQL },
 ];
