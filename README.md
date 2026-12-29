@@ -29,10 +29,16 @@ It is an independent implementation inspired by the *product experience* of a cu
 - Scheduled ingestion via `POST /api/cron/ingest` (bearer `CRON_SECRET`) and `.github/workflows/ingestion.yml`.
 - Per-source/per-run logging, partial-failure handling, and a DB-backed ingestion lock to avoid overlapping runs.
 
+### Developers (`/developers`)
+- Signed-in users can view and read developer profiles (name, role, bio, portrait, LinkedIn link).
+- Portraits show the uploaded photo when present, otherwise a “Photo not updated” placeholder.
+- Read-only for regular users; only administrators can edit details or upload/remove photos.
+
 ### Admin
 - Admin-only dashboard for source health, recent run history, and manual “Run ingestion”.
 - Enable/disable sources and add RSS/Atom sources.
 - Invite users (copyable invite link) and disable/reactivate accounts.
+- Edit developer directory details and upload/remove portrait photos (JPEG, PNG, WebP, GIF up to 5 MB, stored in SQLite).
 - Seed/reset utilities for local setup.
 
 ### Auth and privacy
@@ -125,14 +131,15 @@ npm run ingest       # Run ingestion from the CLI
 ```text
 src/
   app/                 # Next.js App Router pages and route handlers
-    (app)/             # Authenticated app (feed, bookmarks, item, preferences, admin)
+    (app)/             # Authenticated app (feed, bookmarks, item, developers, preferences, admin)
     api/               # JSON + cron endpoints
     login/, invite/    # Public auth entry points
-  components/          # UI components (app shell, feed, item, admin, auth)
+  components/          # UI components (app shell, feed, item, developers, admin, auth)
   lib/
     auth/              # Password hashing, sessions, request guards
     db/                # SQLite connection, schema/migrations
     ingestion/         # Adapters, normalization, dedupe/upsert pipeline, run logging
+    developers.ts      # Developer directory details and photo storage
     feed.ts            # Feed query/filter/pagination/personalization
     user-data.ts       # Users/invites/preferences data access
 scripts/               # migrate/seed/reset/backup/ingest CLIs
