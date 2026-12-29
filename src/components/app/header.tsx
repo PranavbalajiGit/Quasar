@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ChevronDown,
+  Code2,
   Loader2,
   LogOut,
   Menu,
@@ -20,6 +21,7 @@ import type { AppUser } from "./app-shell";
 function contextLabel(pathname: string): { kicker: string; label: string } {
   if (pathname.startsWith("/admin")) return { kicker: "Operations", label: "Admin" };
   if (pathname.startsWith("/preferences")) return { kicker: "Your desk", label: "Preferences" };
+  if (pathname.startsWith("/developers")) return { kicker: "Credits", label: "Developers" };
   if (pathname === "/bookmarks") return { kicker: "Saved", label: "Bookmarks" };
   if (pathname.startsWith("/items/")) return { kicker: "Brief", label: "Item detail" };
   return { kicker: "Private desk", label: "The feed" };
@@ -175,6 +177,13 @@ export function AppHeader({
                     className="flex items-center gap-2 rounded-[4px] px-2.5 py-1.5 text-[13px] text-ink-2 hover:bg-surface-2 hover:text-ink"
                   >
                     <Settings2 className="size-3.5" aria-hidden /> Preferences
+                  </Link>
+                  <Link
+                    href="/developers"
+                    role="menuitem"
+                    className="flex items-center gap-2 rounded-[4px] px-2.5 py-1.5 text-[13px] text-ink-2 hover:bg-surface-2 hover:text-ink"
+                  >
+                    <Code2 className="size-3.5" aria-hidden /> Developers
                   </Link>
                   {user.role === "admin" && (
                     <Link
