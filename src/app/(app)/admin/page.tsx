@@ -3,6 +3,7 @@ import { AdminPanel, type AdminInvite, type AdminSource, type AdminUser, type Ru
 import { PageHeader, StatStrip } from "@/components/app/page-header";
 import { requireAdmin } from "@/lib/auth/session";
 import { getDb } from "@/lib/db";
+import { listDevelopers } from "@/lib/developers";
 import { getFeedStats } from "@/lib/feed";
 import { llmConfigured } from "@/lib/ingestion/enrich";
 import {
@@ -38,7 +39,7 @@ export default async function AdminPage() {
       <PageHeader
         kicker="Operations"
         title="Admin desk"
-        description="Run ingestion, watch source health, manage the invite list, and keep the private desk honest. Every control here is admin-only and checked on the server."
+        description="Run ingestion, watch source health, manage the invite list and developer directory, and keep the private desk honest. Every control here is admin-only and checked on the server."
         meta={
           <>
             <span className="inline-flex items-center gap-1.5 text-[11px] text-muted">
@@ -88,6 +89,7 @@ export default async function AdminPage() {
         initialUsers={users}
         initialInvites={invites}
         initialRuns={runs}
+        initialDevelopers={listDevelopers(db)}
         cronConfigured={cronConfigured}
         llmConfigured={llmConfigured()}
       />

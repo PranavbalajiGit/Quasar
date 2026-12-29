@@ -29,7 +29,8 @@ import {
   Zap,
 } from "lucide-react";
 import { toast } from "sonner";
-import type { IngestionRun, SourceRunLog, UserRole } from "@/types";
+import { DevelopersAdmin } from "@/components/admin/developers-admin";
+import type { Developer, IngestionRun, SourceRunLog, UserRole } from "@/types";
 import { cn, formatDateTime, formatRelative } from "@/lib/utils";
 
 export interface AdminSource {
@@ -206,6 +207,7 @@ export function AdminPanel({
   initialUsers,
   initialInvites,
   initialRuns,
+  initialDevelopers,
   cronConfigured,
   llmConfigured,
 }: {
@@ -214,6 +216,7 @@ export function AdminPanel({
   initialUsers: AdminUser[];
   initialInvites: AdminInvite[];
   initialRuns: RunWithLogs[];
+  initialDevelopers: Developer[];
   cronConfigured: boolean;
   llmConfigured: boolean;
 }) {
@@ -909,6 +912,8 @@ export function AdminPanel({
           </div>
         </section>
       </div>
+
+      <DevelopersAdmin initialDevelopers={initialDevelopers} />
 
       <section className="grid gap-3 sm:grid-cols-2" aria-label="Operational notes">
         <div className="panel p-4">
