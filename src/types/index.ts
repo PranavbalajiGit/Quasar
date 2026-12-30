@@ -51,6 +51,19 @@ export interface Topic {
   description: string | null;
 }
 
+export interface Developer {
+  id: string;
+  name: string;
+  role_title: string;
+  bio: string;
+  linkedin_url: string;
+  sort_order: number;
+  has_photo: boolean;
+  photo_url: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface FeedItem {
   id: string;
   source_id: string | null;

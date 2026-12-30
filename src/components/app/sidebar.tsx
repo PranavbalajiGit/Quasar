@@ -7,6 +7,7 @@ import {
   Bookmark,
   Boxes,
   CalendarDays,
+  Code2,
   Database,
   FileText,
   Github,
@@ -267,6 +268,12 @@ export function AppSidebar({
               icon={Settings2}
               label="Preferences"
               active={pathname === "/preferences"}
+            />
+            <NavItem
+              href="/developers"
+              icon={Code2}
+              label="Developers"
+              active={pathname.startsWith("/developers")}
             />
             {user.role === "admin" && (
               <NavItem

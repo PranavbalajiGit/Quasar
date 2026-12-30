@@ -72,6 +72,8 @@ docs/                   architecture, adding a source, deployment, operations
 - `user_preferences` — one row per user; arrays are JSON text.
 - `ingestion_runs`, `source_run_logs` — run history and per-source outcomes.
 - `locks` — a single row named `ingestion` prevents overlapping runs.
+- `developers` — developer directory profiles (name, role, bio, LinkedIn URL) with
+  optional portrait photo bytes (`photo_data` BLOB and `photo_mime`) stored in SQLite.
 - `schema_migrations` — applied migration versions.
 
 Foreign keys are enabled. Every write that must be atomic uses
